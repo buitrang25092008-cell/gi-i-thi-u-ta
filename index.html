@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Giới thiệu - Trần Thị Tâm</title>
+
+  <!-- Google font (nếu có internet) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #C8F7FF; /* pastel xanh biển nhạt */
+      --bg2: #FFD6E8; /* pastel hồng nhạt */
+      --card-bg: rgba(255,255,255,0.75);
+      --accent: #5B6EFF;
+      --muted: #6b7280;
+      --glass-blur: 10px;
+      --radius: 16px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;padding:0;background: linear-gradient(135deg,var(--bg1), var(--bg2));-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+    .container{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .profile-card{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(17,24,39,0.12);
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:24px;
+      padding:28px;
+      backdrop-filter: blur(var(--glass-blur));
+      overflow:hidden;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .profile-card{grid-template-columns:1fr; padding:20px;}
+    }
+
+    .left{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+      text-align:center;
+      padding:8px 12px;
+    }
+
+    .avatar{
+      width:200px;
+      height:200px;
+      border-radius:18px;
+      background: linear-gradient(135deg, rgba(91,110,255,0.12), rgba(255,150,200,0.12));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+      color:var(--accent);
+      font-size:32px;
+      border: 1px solid rgba(91,110,255,0.12);
+      box-shadow: 0 6px 18px rgba(91,110,255,0.08);
+    }
+
+    .name{
+      font-size:22px;
+      font-weight:700;
+      color:#0f172a;
+    }
+    .meta{color:var(--muted); font-size:14px;}
+
+    .badges{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .badge{
+      background:rgba(91,110,255,0.08);
+      color:var(--accent);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:13px;
+      border:1px solid rgba(91,110,255,0.06);
+    }
+
+    .right{
+      padding:6px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .section{
+      background: var(--card-bg);
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(15,23,42,0.04);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .section h3{
+      margin:0;font-size:16px;color:#0f172a;
+    }
+    .section p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;}
+
+    .contact-grid{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .contact-item{
+      flex:1 1 160px;
+      background:rgba(11,22,39,0.02);
+      padding:10px;
+      border-radius:10px;
+      color:#0f172a;
+      font-weight:600;
+      font-size:14px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .links{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .link-btn{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      background:linear-gradient(90deg, rgba(91,110,255,0.12), rgba(255,150,200,0.06));
+      color:var(--accent);
+      border:1px solid rgba(91,110,255,0.08);
+      font-weight:600;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .link-btn:hover{ transform:translateY(-4px); box-shadow:0 8px 20px rgba(91,110,255,0.08);}
+
+    .interests{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .interest{
+      padding:8px 12px;
+      background:rgba(255,255,255,0.6);
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.04);
+      font-weight:600;
+      color:#0f172a;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      margin-top:8px;
+      align-items:center;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      background:var(--accent);
+      color:white;
+      box-shadow: 0 6px 18px rgba(91,110,255,0.12);
+    }
+    .btn.ghost{
+      background:transparent;color:var(--accent);border:2px solid rgba(91,110,255,0.12);
+    }
+
+    footer{
+      text-align:center;color:var(--muted);font-size:13px;padding-top:6px;
+    }
+
+    /* small icon */
+    .icon{
+      width:18px;height:18px;display:inline-block;opacity:0.9;
+    }
+
+    /* subtle animated background shapes */
+    .shape{
+      position:absolute;
+      border-radius:50%;
+      filter: blur(40px);
+      opacity:0.12;
+      pointer-events:none;
+    }
+    .shape.s1{width:300px;height:300px; left:-80px; top:-60px; background: #5b6eff;}
+    .shape.s2{width:220px;height:220px; right:-40px; bottom:-40px; background:#ff7ab6;}
+  </style>
+</head>
+<body>
+  <div class="shape s1"></div>
+  <div class="shape s2"></div>
+
+  <div class="container">
+    <article class="profile-card" aria-labelledby="main-title">
+      <aside class="left">
+        <div class="avatar" aria-hidden="true">
+          TT
+        </div>
+
+        <div>
+          <div class="name" id="main-title">Trần Thị Tâm</div>
+          <div class="meta">Học sinh • A2-K59 - Phú Xuyên A</div>
+        </div>
+
+        <div class="badges" aria-hidden="true">
+          <span class="badge">14/04/2008</span>
+          <span class="badge">Nữ</span>
+          <span class="badge">Phú Xuyên, Hà Nội</span>
+        </div>
+
+        <div style="width:100%; margin-top:6px;">
+          <button class="btn" onclick="downloadVCard()">Tải vCard</button>
+          <button class="btn ghost" onclick="window.print()" style="margin-left:8px">In trang</button>
+        </div>
+
+        <div style="margin-top:10px;font-size:13px;color:var(--muted);">Cập nhật nhanh: Trang hồ sơ cá nhân đẹp, dễ chia sẻ</div>
+      </aside>
+
+      <section class="right">
+        <div class="section" style="flex-direction:column; align-items:flex-start;">
+          <h3>Giới thiệu ngắn</h3>
+          <p>Xin chào! Mình là <strong>Trần Thị Tâm</strong>, học sinh lớp <strong>A2-K59 - Phú Xuyên A</strong>. Mình thích xem phim, du lịch, chơi, ngủ và ăn uống. Mình luôn tò mò khám phá những nơi mới và thích chia sẻ trải nghiệm với mọi người.</p>
+        </div>
+
+        <div class="section" style="flex-direction:column;">
+          <h3>Thông tin cơ bản</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;">
+            <div style="min-width:160px;">
+              <div style="color:var(--muted);font-size:13px">Ngày sinh</div>
+              <div style="font-weight:700">14/04/2008</div>
+            </div>
+            <div style="min-width:160px;">
+              <div style="color:var(--muted);font-size:13px">Giới tính</div>
+              <div style="font-weight:700">Nữ</div>
+            </div>
+            <div style="min-width:200px;">
+              <div style="color:var(--muted);font-size:13px">Địa chỉ</div>
+              <div style="font-weight:700">Phú Xuyên, Hà Nội</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="flex-direction:column;">
+          <h3>Sở thích</h3>
+          <div class="interests" style="margin-top:8px;">
+            <span class="interest">Xem Phim</span>
+            <span class="interest">Du Lịch</span>
+            <span class="interest">Chơi</span>
+            <span class="interest">Ngủ</span>
+            <span class="interest">Ăn Uống</span>
+          </div>
+        </div>
+
+        <div class="section" style="flex-direction:column;">
+          <h3>Thông tin liên hệ</h3>
+          <div class="contact-grid" style="margin-top:8px;">
+            <div class="contact-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5.5C3 4.11929 4.11929 3 5.5 3H18.5C19.8807 3 21 4.11929 21 5.5V18.5C21 19.8807 19.8807 21 18.5 21H5.5C4.11929 21 3 19.8807 3 18.5V5.5Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <div style="font-size:12px;color:var(--muted)">SĐT</div>
+                <div>096785xxxx</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C7.03 2 3 6.03 3 11C3 16 12 22 12 22C12 22 21 16 21 11C21 6.03 16.97 2 12 2Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Instagram</div>
+                <div>@tanie0_0</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Các đường dẫn</div>
+            <div class="links">
+              <a class="link-btn" href="https://www.facebook.com/share/1A6LhjQdbe/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07C2 17.09 5.66 21.25 10.44 21.95v-6.92H7.9v-2.88h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.23 0-1.61.77-1.61 1.56v1.87h2.74l-.44 2.88h-2.3V22C18.34 21.25 22 17.09 22 12.07z" stroke="currentColor" stroke-width="0.2"/></svg>
+                Facebook
+              </a>
+
+              <a class="link-btn" href="https://instagram.com/tanie0_0" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" style="justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="margin-bottom:6px">Chia sẻ / Liên kết</h3>
+            <p style="margin:0;color:var(--muted)">Bạn có thể chia sẻ trang này tới bạn bè hoặc mở các liên kết mạng xã hội để kết nối.</p>
+          </div>
+
+          <div class="actions">
+            <button class="btn" onclick="shareProfile()">Chia sẻ</button>
+            <a class="btn ghost" href="#" onclick="copyProfileLink(); return false;">Sao chép liên kết</a>
+          </div>
+        </div>
+
+        <footer>
+          © <span id="year"></span> Trần Thị Tâm — Hồ sơ cá nhân
+        </footer>
+
+      </section>
+    </article>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // small helpers
+    function copyProfileLink(){
+      const text = location.href;
+      navigator.clipboard?.writeText(text).then(()=> {
+        alert('Đã sao chép liên kết trang!');
+      }).catch(()=> {
+        prompt('Sao chép liên kết này:', text);
+      });
+    }
+
+    function shareProfile(){
+      if(navigator.share){
+        navigator.share({
+          title: 'Trang giới thiệu - Trần Thị Tâm',
+          text: 'Xem trang giới thiệu của Trần Thị Tâm',
+          url: location.href
+        }).catch(()=>{/*no-op*/});
+      } else {
+        copyProfileLink();
+      }
+    }
+
+    // Generate and download vCard
+    function downloadVCard(){
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Trần;Thị;Tâm;;;',
+        'FN:Trần Thị Tâm',
+        'BDAY:20080414',
+        'GENDER:F',
+        'ADR:;;Phú Xuyên;Hà Nội;;;',
+        'TEL;TYPE=CELL:096785xxxx',
+        'NOTE:Học sinh - A2-K59-Phú Xuyên A',
+        'END:VCARD'
+      ].join('\\r\\n');
+
+      const blob = new Blob([vcard], {type: 'text/vcard;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'TranThiTam.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // if user wants to open IG link properly
+    (function fixLinks(){
+      // ensure instagram link goes to provided handle
+      const ig = document.querySelector('a[href^="https://instagram.com"]');
+      if(ig) ig.setAttribute('target','_blank');
+    })();
+  </script>
+</body>
+</html>
